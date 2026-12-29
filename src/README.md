@@ -47,4 +47,10 @@ The application uses a simple data model with meaningful identifiers:
    - Name
    - Grade level
 
-All data is stored in memory, which means data will be reset when the server restarts.
+All data is stored in SQLite. By default, the database is created at
+`src/data/activities.db`. Set the `ACTIVITIES_DATABASE` environment variable
+to use a different database file.
+
+The database schema is initialized automatically on startup. If the activities
+table is empty, the existing sample activities and participants are seeded
+into the database.
